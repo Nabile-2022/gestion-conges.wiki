@@ -29,7 +29,7 @@ class Departement
 
 Manager --|> Salarie
 Administrateur --|> Salarie
-Departement --* Salarie
+Departement "1" --* "0..*" Salarie
 
 class Absence
 {
@@ -51,6 +51,7 @@ enum TypeAbsence
 
 Absence *-- Statut
 Absence *-- TypeAbsence
+Absence "0..*" -- "1" Salarie : a effectué une demande
 
 enum Statut
 {
@@ -77,5 +78,6 @@ enum TypeJourFerie
 }
 
 JourFerie *-- TypeJourFerie
+JourFerie "0..* " -- "1..*" Administrateur : programme
 
 @enduml
