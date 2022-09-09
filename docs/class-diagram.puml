@@ -1,0 +1,77 @@
+class Salarie
+{
+ -- Attributs --
+ - Nom
+ - Prenom
+ - NombreRTT
+ - NombreCongesPayes
+}
+
+class Manager
+{
+ + ValiderAbsence()
+ + RejeterAbsence()
+}
+
+class Administrateur
+{
+ + AjouterJourFerie()
+ + ModifierJourFerie()
+ + SupprimerJourFerie()
+}
+
+class Departement
+{
+ - Nom
+}
+
+Manager --|> Salarie
+Administrateur --|> Salarie
+Departement --* Salarie
+
+class Absence
+{
+ - DateDebut
+ - DateFin
+ - Motif
+
+ + Ajouter()
+ + Modifier()
+ + Supprimer()
+}
+
+enum TypeAbsence
+{
+- CongePaye
+- CongeNonPaye
+- RTT
+}
+
+Absence *-- Statut
+Absence *-- TypeAbsence
+
+enum Statut
+{
+ - Initiale
+ - EnAttente
+ - Validee
+ - Rejetee
+}
+
+class JourFerie
+{
+ - Date
+ - Libelle
+
+ + Ajouter()
+ + Modifier()
+ + Supprimer()
+}
+
+enum TypeJourFerie
+{
+ - Ferie
+ - RTT
+}
+
+JourFerie *-- TypeJourFerie
