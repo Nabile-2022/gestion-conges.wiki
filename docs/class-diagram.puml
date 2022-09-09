@@ -44,9 +44,9 @@ class Absence
 
 enum TypeAbsence
 {
-- CongePaye
-- CongeNonPaye
-- RTT
+CongePaye
+CongeNonPaye
+RTT
 }
 
 Absence *-- Statut
@@ -55,10 +55,10 @@ Absence "0..*" -- "1" Salarie : a effectué une demande
 
 enum Statut
 {
- - Initiale
- - EnAttente
- - Validee
- - Rejetee
+ Initiale
+ EnAttente
+ Validee
+ Rejetee
 }
 
 class JourFerie
@@ -73,8 +73,8 @@ class JourFerie
 
 enum TypeJourFerie
 {
- - Ferie
- - RTT
+ Ferie
+ RTT
 }
 
 JourFerie *-- TypeJourFerie
