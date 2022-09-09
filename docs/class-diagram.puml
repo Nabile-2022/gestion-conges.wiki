@@ -38,18 +38,10 @@ class CompteurAbsences
  - NombreCongesPayes
 }
 
-enum Role
-{
- Salarie
- Manager
- Administrateur
-}
-
 Manager --|> Salarie
 Administrateur --|> Salarie
 Departement "1" --* "1..*" Salarie
 CompteurAbsences "1" --* "1..*" Salarie
-Role "1..*" --* "1..*" Salarie
 
 class Absence
 {
