@@ -5,8 +5,12 @@ class Salarie
  -- Attributs --
  - Nom
  - Prenom
- - NombreRTT
- - NombreCongesPayes
+
+ + AjouterAbsence()
+ + ModifierAbsence()
+ + SupprimerAbsence()
+ + VoirAbsences()
+ + VoirJoursFerie()
 }
 
 class Manager
@@ -27,26 +31,29 @@ class Departement
  - Nom
 }
 
+class CompteurAbsences
+{
+ - NombreRTT
+ - NombreCongesPayes
+}
+
 Manager --|> Salarie
 Administrateur --|> Salarie
-Departement "1" --* "0..*" Salarie
+Departement "1" --* "1..*" Salarie
+CompteurAbsences "1" --* "1..*" Salarie
 
 class Absence
 {
  - DateDebut
  - DateFin
  - Motif
-
- + Ajouter()
- + Modifier()
- + Supprimer()
 }
 
 enum TypeAbsence
 {
-CongePaye
-CongeNonPaye
-RTT
+ CongePaye
+ CongeNonPaye
+ RTT
 }
 
 Absence *-- Statut
